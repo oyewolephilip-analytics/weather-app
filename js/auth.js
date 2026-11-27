@@ -201,11 +201,13 @@ if (signupForm) {
 // 5. RESET PASSWORD FORM
 // ================================================
 
-const resetForm = document.getElementById("resetPasswordForm");
+const resetForm = document.getElementById("resetForm");
 
 if (resetForm) {
   resetForm.addEventListener("submit", function (event) {
     event.preventDefault();
+
+    console.log("1. Form submitted");
 
     const email = document
       .getElementById("resetEmail")
@@ -214,27 +216,16 @@ if (resetForm) {
 
     const newPassword = document.getElementById("resetNewPassword").value;
 
-    if (!email || !newPassword) {
-      displayAuthMessage(
-        "resetMessage",
-        "Please enter your email and new password.",
-        "danger",
-      );
-      return;
-    }
-
-    let users = JSON.parse(localStorage.getItem("weatherUsers")) || [];
+    const users = JSON.parse(localStorage.getItem("weatherUsers") || "[]");
 
     const user = users.find(function (user) {
-      return user.email === email;
+      return user.email.toLowerCase() === email;
     });
 
-    if (!user) {
-      displayAuthMessage(
-        "resetMessage",
-        "No account was found with this email.",
-        "danger",
-      );
+    console.log("2. User found:", user);
+
+    if (!user || !newPassword) {
+      alert("Please check your email and password.");
       return;
     }
 
@@ -242,15 +233,11 @@ if (resetForm) {
 
     localStorage.setItem("weatherUsers", JSON.stringify(users));
 
-    displayAuthMessage(
-      "resetMessage",
-      "Password changed successfully. Redirecting to login...",
-      "success",
-    );
+    console.log("3. Password updated");
 
-    setTimeout(function () {
-      window.location.href = "login.html";
-    }, 1200);
+    alert("Password changed successfully!");
+
+    window.location.replace("login.html");
   });
 }
 
