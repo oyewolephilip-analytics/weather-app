@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Naija Weather - Check current weather and forecasts across Nigeria."
+    />
+    <title>Weather | Dashboard</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script>
+        if (!localStorage.getItem("weatherLoggedInUser")) {
+            window.location.replace("login.html");
+        }
+    </script>
+
+  </head>
+
+  <body>
+    <div id="pageLoader" class="page-loader d-none">
+      <div class="loader-content">
+        <div class="custom-spinner"></div>
+        <h4>Loading Naija Weather...</h4>
+        <p>Please wait a moment</p>
+      </div>
+    </div>
+
+    <main class="container-fluid weather-container">
+
+        
+      <!-- <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+
+          <a class="navbar-brand" href="index.html">
+            Naija Weather
+          </a>
+
+          <div class="ms-auto">
+            <button
+              type="button"
+              class="btn btn-outline-light"
+              id="logoutButton"
+            >
+              Logout
+            </button>
+          </div>
+
+        </div>
+      </nav> -->
+
+
+      <div class="weather-layout">
+        <section class="current-weather glass-card">
+          <header class="weather-header">
+            <button class="icon-button" aria-label="Open menu">
+              <i class="bi bi-grid-3x3-gap-fill"></i>
+            </button>
+
+            <div class="location-heading">
+              <h2>
+                <i class="bi bi-geo-alt-fill"></i>
+                <span id="locationName">Port Harcourt</span>
+              </h2>
+              <span class="update-status">
+                <span class="status-dot"></span>
+                Live weather
+              </span>
+            </div>
+
+            <button class="icon-button" aria-label="More options">
+              <i class="bi bi-three-dots-vertical"></i>
+            </button>
+          </header>
+
+          <div class="location-search">
+            <select
+              id="stateSelect"
+              class="form-select state-select"
+              aria-label="Select a Nigerian state"
+            >
+              <option value="">Choose a state</option>
+            </select>
+
+            <input
+              type="text"
+              id="locationSearch"
+              class="form-control"
+              placeholder="Search a Nigerian city..."
+              aria-label="Search for a city"
+            />
+
+            <button
+              class="btn search-button"
+              type="button"
+              id="searchLocationBtn"
+            >
+              <i class="bi bi-search"></i>
+            </button>
+          </div>
+
+          
+          <!-- MAIN WEATHER ICON -->
+          <div class="weather-illustration">
+            <i class="bi bi-cloud-lightning-rain-fill" id="currentWeatherIcon"></i>
+          </div>
+
+          <!-- TEMPERATURE -->
+          <div class="temperature-display">
+            <h1 id="currentTemperature">28°</h1>
+            <h3 id="currentCondition">Thunderstorm</h3>
+            <p id="currentDate">Loading date...</p>
+          </div>
+
+
+          <div class="weather-divider"></div>
+
+          <!-- WEATHER METRICS -->
+          
+          <div class="weather-metrics">
+            <div class="metric">
+              <i class="bi bi-wind"></i>
+              <strong id="currentWind">-- km/h</strong>
+              <span>Wind</span>
+            </div>
+
+            <div class="metric">
+              <i class="bi bi-droplet-fill"></i>
+              <strong id="currentHumidity">--%</strong>
+              <span>Humidity</span>
+            </div>
+
+            <div class="metric">
+              <i class="bi bi-cloud-rain-fill"></i>
+              <strong id="currentRain">--%</strong>
+              <span>Rain chance</span>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- RIGHT PANEL: WEATHER FORECAST -->
+        <section class="forecast-panel">
+          <div class="forecast-card glass-card">
+            <header class="forecast-header">
+              <button class="icon-button" aria-label="Back">
+                <i class="bi bi-chevron-left"></i>
+              </button>
+
+              <h2>
+                <i class="bi bi-calendar3"></i>
+                7 Days
+              </h2>
+
+              <button class="icon-button" aria-label="More options">
+                <i class="bi bi-three-dots-vertical"></i>
+              </button>
+            </header>
+
+            <!-- TOMORROW'S FORECAST -->
+            <div class="tomorrow-weather">
+              <div class="tomorrow-icon">
+                <i class="bi bi-cloud-rain-fill" id="tomorrowIcon"></i>
+              </div>
+
+              <div class="tomorrow-details">
+                <p>Tomorrow</p>
+                <h1>
+                <span id="tomorrowHigh">30°</span>
+                <span id="tomorrowLow">25°</span>
+                </h1>
+                <small id="tomorrowCondition">Loading forecast...</small>
+              </div>
+            </div>
+
+            <!-- TOMORROW'S METRICS -->
+            <div class="tomorrow-metrics">
+              <div>
+                <i class="bi bi-wind"></i>
+                <strong>9 km/h</strong>
+                <span>Wind</span>
+              </div>
+
+              <div>
+                <i class="bi bi-droplet"></i>
+                <strong>80%</strong>
+                <span>Humidity</span>
+              </div>
+
+              <div>
+                <i
+                    class="bi bi-cloud-rain-fill"
+                    id="tomorrowIcon"
+                ></i>
+                <strong>75%</strong>
+                <span>Rain chance</span>
+              </div>
+            </div>
+          </div>
+
+          WEEKLY FORECAST
+          <div class="weekly-forecast">
+
+            <h3>7-Day Forecast</h3>
+
+            <div id="forecastList">
+
+            <div class="forecast-row">
+              <span class="forecast-day">Thu</span>
+              <i class="bi bi-cloud-rain-fill rainy-icon"></i>
+              <span class="forecast-condition">Rainy</span>
+              <strong>30° <small>25°</small></strong>
+            </div>
+
+            <div class="forecast-row">
+              <span class="forecast-day">Fri</span>
+              <i class="bi bi-cloud-sun-fill sunny-icon"></i>
+              <span class="forecast-condition">Partly cloudy</span>
+              <strong>32° <small>26°</small></strong>
+            </div>
+
+            <div class="forecast-row">
+              <span class="forecast-day">Sat</span>
+              <i class="bi bi-cloud-lightning-rain-fill rainy-icon"></i>
+              <span class="forecast-condition">Storm</span>
+              <strong>29° <small>24°</small></strong>
+            </div>
+
+            <div class="forecast-row">
+              <span class="forecast-day">Sun</span>
+              <i class="bi bi-sun-fill sunny-icon"></i>
+              <span class="forecast-condition">Sunny</span>
+              <strong>33° <small>26°</small></strong>
+            </div>
+
+            <div class="forecast-row">
+              <span class="forecast-day">Mon</span>
+              <i class="bi bi-cloud-rain-fill rainy-icon"></i>
+              <span class="forecast-condition">Rainy</span>
+              <strong>28° <small>24°</small></strong>
+            </div>
+
+            <div class="forecast-row">
+              <span class="forecast-day">Tue</span>
+              <i class="bi bi-cloud-sun-fill sunny-icon"></i>
+              <span class="forecast-condition">Cloudy</span>
+              <strong>31° <small>25°</small></strong>
+            </div>
+          </div>
+        </section>
+      </div>
+
+        <!-- <footer class="weather-attribution">
+            Weather data provided by
+            <a
+                href="https://open-meteo.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Open-Meteo
+            </a>
+        </footer> -->
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="js/ui.js" defer></script>
+    <script src="js/locations.js" defer></script>
+    <script src="js/weather.js" defer></script>
+  </body>
+</html>

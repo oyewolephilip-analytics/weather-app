@@ -1,0 +1,926 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(135deg, #00152e, #003b78, #00152e);
+  color: #ffffff;
+}
+
+.weather-container {
+  min-height: 100vh;
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.weather-layout {
+  width: 100%;
+  max-width: 1200px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.glass-card {
+  background: linear-gradient(
+    160deg,
+    rgba(18, 190, 239, 0.95),
+    rgba(14, 100, 232, 0.95)
+  );
+
+  border: 1px solid rgba(255, 255, 255, 0.25);
+
+  border-radius: 45px;
+
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+
+  backdrop-filter: blur(15px);
+}
+
+.current-weather {
+  padding: 30px;
+  min-height: 650px;
+  display: flex;
+  flex-direction: column;
+}
+
+.weather-header,
+.forecast-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.icon-button {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: transparent;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.icon-button:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.location-heading {
+  text-align: center;
+}
+
+.location-heading h2 {
+  font-size: 23px;
+  font-weight: bold;
+}
+
+.update-status {
+  display: inline-block;
+  font-size: 11px;
+  padding: 5px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 20px;
+  margin-top: 5px;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: #ffe500;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+
+.location-search {
+  display: flex;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.location-search .form-control {
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: white;
+}
+
+.location-search .form-control::placeholder {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.location-search .form-control:focus {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+}
+
+.search-button {
+  border-radius: 50%;
+  width: 45px;
+  height: 42px;
+  background: white;
+  color: #087cce;
+}
+
+.weather-illustration {
+  text-align: center;
+  margin-top: 45px;
+}
+
+.weather-illustration i {
+  font-size: 145px;
+  color: #ffe500;
+  filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.2));
+}
+
+.temperature-display {
+  text-align: center;
+  margin-top: 10px;
+}
+
+.temperature-display h1 {
+  font-size: clamp(90px, 12vw, 135px);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.temperature-display h1 span {
+  font-size: 45px;
+  vertical-align: top;
+}
+
+.temperature-display h3 {
+  font-size: 25px;
+  margin-top: 10px;
+}
+
+.temperature-display p {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.weather-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.2);
+  margin: 20px 0;
+}
+
+.weather-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  text-align: center;
+  margin-top: auto;
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.metric i {
+  font-size: 20px;
+}
+
+.metric strong {
+  font-size: 13px;
+}
+
+.metric span {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.forecast-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.forecast-card {
+  padding: 30px;
+  min-height: 340px;
+}
+
+.forecast-header h2 {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.tomorrow-weather {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  margin: 35px 0;
+}
+
+.tomorrow-icon i {
+  font-size: 95px;
+  color: #ffe500;
+}
+
+.tomorrow-details p {
+  font-size: 19px;
+  margin-bottom: 0;
+}
+
+.tomorrow-details h1 {
+  font-size: 65px;
+  font-weight: bold;
+}
+
+.tomorrow-details h1 span {
+  font-size: 28px;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.tomorrow-details small {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.tomorrow-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding-top: 20px;
+  text-align: center;
+}
+
+.tomorrow-metrics div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.tomorrow-metrics i {
+  font-size: 20px;
+}
+
+.tomorrow-metrics strong {
+  font-size: 12px;
+}
+
+.tomorrow-metrics span {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.weekly-forecast {
+  padding: 10px 20px;
+}
+
+.weekly-forecast h3 {
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+.forecast-row {
+  display: grid;
+  grid-template-columns: 45px 35px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.forecast-day {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.forecast-row i {
+  font-size: 23px;
+}
+
+.forecast-condition {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.forecast-row strong {
+  font-size: 14px;
+}
+
+.forecast-row strong small {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.rainy-icon {
+  color: #55d8ff;
+}
+
+.sunny-icon {
+  color: #ffe500;
+}
+
+@media (max-width: 900px) {
+  .weather-layout {
+    grid-template-columns: 1fr;
+    max-width: 650px;
+  }
+
+  .current-weather {
+    min-height: 600px;
+  }
+}
+
+@media (max-width: 576px) {
+  .weather-container {
+    padding: 15px 10px;
+  }
+
+  .weather-layout {
+    gap: 20px;
+  }
+
+  .current-weather {
+    padding: 22px 15px;
+    min-height: 560px;
+    border-radius: 30px;
+  }
+
+  .location-heading h2 {
+    font-size: 18px;
+  }
+
+  .weather-illustration {
+    margin-top: 35px;
+  }
+
+  .weather-illustration i {
+    font-size: 110px;
+  }
+
+  .temperature-display h1 {
+    font-size: 100px;
+  }
+
+  .temperature-display h3 {
+    font-size: 21px;
+  }
+
+  .metric strong {
+    font-size: 11px;
+  }
+
+  .metric span {
+    font-size: 10px;
+  }
+
+  .forecast-card {
+    padding: 22px 15px;
+    border-radius: 30px;
+  }
+
+  .tomorrow-weather {
+    gap: 12px;
+  }
+
+  .tomorrow-icon i {
+    font-size: 65px;
+  }
+
+  .tomorrow-details h1 {
+    font-size: 48px;
+  }
+
+  .tomorrow-details h1 span {
+    font-size: 20px;
+  }
+
+  .tomorrow-details p {
+    font-size: 16px;
+  }
+
+  .forecast-row {
+    grid-template-columns: 35px 30px 1fr auto;
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .forecast-condition {
+    font-size: 12px;
+  }
+
+  .forecast-row strong {
+    font-size: 12px;
+  }
+}
+
+/* =========================================
+   LOADING SPINNER STYLES
+   ========================================= */
+
+/* Full page loading overlay */
+
+.page-loader {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  background: rgba(0, 18, 43, 0.95);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 9999;
+}
+
+.loader-content {
+  text-align: center;
+  color: white;
+}
+
+.loader-content h4 {
+  margin-top: 20px;
+  font-size: 20px;
+}
+
+.loader-content p {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 14px;
+}
+
+/* Custom circular spinner */
+
+.custom-spinner {
+  width: 55px;
+  height: 55px;
+
+  border: 5px solid rgba(255, 255, 255, 0.2);
+
+  border-top: 5px solid #00d9ff;
+
+  border-radius: 50%;
+
+  animation: spin 0.8s linear infinite;
+
+  margin: 0 auto;
+}
+
+/* Spinner animation */
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Weather loading indicator */
+
+.weather-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  gap: 12px;
+  color: white;
+}
+
+.weather-loader .custom-spinner {
+  width: 35px;
+  height: 35px;
+  border-width: 4px;
+}
+
+/* Button loading state */
+
+.button-spinner {
+  display: inline-block;
+  width: 17px;
+  height: 17px;
+
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: white;
+
+  border-radius: 50%;
+
+  animation: spin 0.7s linear infinite;
+}
+
+/* Accessibility: reduce motion if requested */
+
+@media (prefers-reduced-motion: reduce) {
+  .custom-spinner,
+  .button-spinner {
+    animation-duration: 2s;
+  }
+}
+
+/* =========================================
+   AUTHENTICATION PAGES
+   Login, Sign-up and Reset Password
+   ========================================= */
+
+.auth-body {
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(0, 183, 255, 0.25),
+      transparent 40%
+    ),
+    linear-gradient(135deg, #00152e, #003b78, #00152e);
+
+  color: white;
+}
+
+/* Main authentication layout */
+
+.auth-container {
+  min-height: 100vh;
+  padding: 30px 15px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Authentication card */
+
+.auth-card {
+  width: 100%;
+  max-width: 460px;
+
+  padding: 40px;
+
+  background: rgba(255, 255, 255, 0.08);
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  border-radius: 28px;
+
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+
+  backdrop-filter: blur(18px);
+}
+
+/* Brand */
+
+.auth-brand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+
+  color: white;
+  text-decoration: none;
+
+  font-size: 22px;
+  font-weight: bold;
+
+  margin-bottom: 35px;
+}
+
+.auth-brand i {
+  color: #ffe500;
+  font-size: 28px;
+}
+
+.auth-brand:hover {
+  color: #ffffff;
+}
+
+/* Heading */
+
+.auth-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.auth-heading h1 {
+  font-size: 30px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.auth-heading p {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Authentication icon */
+
+.auth-icon {
+  width: 65px;
+  height: 65px;
+
+  margin: 0 auto 20px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: rgba(255, 255, 255, 0.12);
+
+  border-radius: 50%;
+
+  color: #ffe500;
+  font-size: 28px;
+}
+
+/* Form labels */
+
+.auth-card .form-label {
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Form inputs */
+
+.auth-input {
+  min-height: 48px;
+
+  background: rgba(255, 255, 255, 0.08);
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  border-radius: 12px;
+
+  color: white;
+
+  padding: 12px 15px;
+}
+
+.auth-input::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.auth-input:focus {
+  background: rgba(255, 255, 255, 0.12);
+
+  color: white;
+
+  border-color: #00d9ff;
+
+  box-shadow: 0 0 0 3px rgba(0, 217, 255, 0.15);
+}
+
+/* Password input */
+
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper .auth-input {
+  padding-right: 50px;
+}
+
+.password-toggle {
+  position: absolute;
+
+  top: 50%;
+  right: 15px;
+
+  transform: translateY(-50%);
+
+  border: none;
+  background: transparent;
+
+  color: rgba(255, 255, 255, 0.65);
+
+  cursor: pointer;
+}
+
+.password-toggle:hover {
+  color: white;
+}
+
+/* Remember me and forgot password */
+
+.auth-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 10px;
+
+  margin: 20px 0;
+}
+
+.auth-options .form-check-label {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 13px;
+}
+
+.auth-options a {
+  color: #7de4ff;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.auth-options a:hover {
+  text-decoration: underline;
+}
+
+/* Checkbox */
+
+.auth-card .form-check-input {
+  background-color: transparent;
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.auth-card .form-check-input:checked {
+  background-color: #087ed1;
+  border-color: #087ed1;
+}
+
+/* Submit button */
+
+.auth-submit {
+  width: 100%;
+  min-height: 48px;
+
+  border: none;
+  border-radius: 12px;
+
+  background: linear-gradient(90deg, #00b7ff, #087ed1);
+
+  color: white;
+
+  font-weight: bold;
+
+  transition: 0.3s;
+}
+
+.auth-submit:hover {
+  background: linear-gradient(90deg, #087ed1, #00b7ff);
+
+  color: white;
+
+  transform: translateY(-2px);
+}
+
+.auth-submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Footer links */
+
+.auth-footer {
+  text-align: center;
+  margin-top: 25px;
+
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.auth-footer a {
+  color: #7de4ff;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.auth-footer a:hover {
+  text-decoration: underline;
+}
+
+/* Back to dashboard */
+
+.back-home {
+  display: block;
+  text-align: center;
+
+  margin-top: 25px;
+
+  color: rgba(255, 255, 255, 0.65);
+  text-decoration: none;
+
+  font-size: 13px;
+}
+
+.back-home:hover {
+  color: white;
+}
+
+/* Authentication messages */
+
+#loginMessage,
+#signupMessage,
+#resetMessage {
+  margin-bottom: 15px;
+}
+
+.auth-card .alert {
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+/* Mobile authentication layout */
+
+@media (max-width: 576px) {
+  .auth-container {
+    padding: 20px 12px;
+  }
+
+  .auth-card {
+    padding: 30px 20px;
+    border-radius: 22px;
+  }
+
+  .auth-heading h1 {
+    font-size: 25px;
+  }
+
+  .auth-brand {
+    font-size: 20px;
+  }
+}
+
+/* Nigerian state selector */
+
+.state-select {
+  width: 100%;
+  margin-top: 20px;
+
+  border-radius: 20px;
+
+  background-color: rgba(255, 255, 255, 0.15);
+
+  border: 1px solid rgba(255, 255, 255, 0.35);
+
+  color: white;
+}
+
+.state-select:focus {
+  background-color: rgba(255, 255, 255, 0.2);
+
+  color: white;
+
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+}
+
+.state-select option {
+  background-color: #003b78;
+  color: white;
+}
+
+/* Keep the forecast list in its own container */
+
+#forecastList {
+  display: flex;
+  flex-direction: column;
+}
+
+.weather-attribution {
+  width: 100%;
+  text-align: center;
+  margin-top: 25px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.weather-attribution a {
+  color: #7de4ff;
+  text-decoration: none;
+}
+
+.weather-attribution a:hover {
+  text-decoration: underline;
+}
+
+.app-nav {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.app-nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  padding: 10px 18px;
+  border-radius: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.app-nav a:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.app-nav .signup-nav-link {
+  background: #ffffff;
+  color: #087ed1;
+  font-weight: bold;
+}
