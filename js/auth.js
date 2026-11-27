@@ -201,7 +201,7 @@ if (signupForm) {
 // 5. RESET PASSWORD FORM
 // ================================================
 
-const resetForm = document.getElementById("resetForm");
+const resetForm = document.getElementById("resetPasswordForm");
 
 if (resetForm) {
   resetForm.addEventListener("submit", function (event) {
@@ -235,7 +235,11 @@ if (resetForm) {
 
     console.log("3. Password updated");
 
-    alert("Password changed successfully!");
+    displayAuthMessage(
+      "resetMessage",
+      "Password changed successfully! Redirecting to login...",
+      "success",
+    );
 
     window.location.replace("login.html");
   });
